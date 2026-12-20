@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<title>Daglig</title>
+<meta name="claude:search" content="Daglig er en moderne habit- og fitness-tracker på dansk med skridtringe, vaner, kalorietæller for indtag og forbrænding, GPS-ruter til gang og løb, venner og challenges med ranglister, samt en træningsven drevet af Claude. Minder om Strava, Apple Fitness og Streaks. Varmt, minimalistisk design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mu:#6f6d66;--ac:#d97757;--ac2:#788c5d;--ln:#e8e6dc;--soft:rgba(217,119,87,.14);--hero:#262523;--hx:#faf9f5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--card:#2b2a28;--tx:#faf9f5;--mu:#a8a69d;--ac:#e0856a;--ln:#3d3b37;--soft:rgba(224,133,106,.18);--hero:#34312e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1e1d;--card:#2b2a28;--tx:#faf9f5;--mu:#a8a69d;--ac:#e0856a;--ln:#3d3b37;--soft:rgba(224,133,106,.18);--hero:#34312e;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:110px}
+main{max-width:540px;margin:0 auto;padding:18px 16px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;margin:0;letter-spacing:-.01em}
+h1{font-size:32px}h2{font-size:20px;margin:26px 0 12px}
+.mu{color:var(--mu);font-size:14px}.sm{font-size:12px}
+.card{background:var(--card);border-radius:22px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px -16px rgba(0,0,0,.18)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.f1{flex:1;min-width:0}
+.hero{background:var(--hero);color:var(--hx);border-radius:28px;padding:22px;display:flex;align-items:center;gap:20px;margin:16px 0 12px}
+.hero .mu{color:#b9b7ae}
+.ringw{position:relative;width:132px;height:132px;flex:none}.ringw svg{width:100%;height:100%;background:none;transform:rotate(-90deg)}
+.ringc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ringc b{font:500 28px Georgia,serif}
+.mini{margin-bottom:12px}.mini b{font:500 20px Georgia,serif}
+.bar{height:6px;background:rgba(127,127,127,.2);border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.bar.g i{background:var(--ac2)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:600}
+.btn.g{background:var(--soft);color:var(--ac)}.btn.w{width:100%}
+input,select{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--ln);border-radius:14px;padding:11px 14px;min-width:0;width:100%;outline:0}
+input:focus,select:focus{border-color:var(--ac)}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln);background:none;flex:none;padding:0;color:#fff;font-size:15px}
+.chk.on{background:var(--ac);border-color:var(--ac)}
+.dots{display:flex;gap:4px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--ac)}
+.x{background:none;border:0;color:var(--mu);font-size:22px;padding:0 4px}
+.seg{display:flex;background:var(--ln);border-radius:999px;padding:3px;margin:14px 0}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px}.seg .on{background:var(--card);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+svg.map{width:100%;height:auto;display:block;background:var(--card);border-radius:22px}
+.go{width:88px;height:88px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-weight:700;display:block;margin:16px auto 4px;box-shadow:0 10px 24px -8px var(--ac)}
+.go.stop{background:var(--tx);color:var(--bg);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.st b{display:block;font:500 22px Georgia,serif}.st span{font-size:12px;color:var(--mu)}
+nav{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 20px));bottom:calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:28px;display:flex;padding:6px;box-shadow:0 12px 40px -10px rgba(0,0,0,.3)}
+nav button{flex:1;border:0;background:none;padding:8px 2px;color:var(--mu);font-size:10.5px;border-radius:22px;display:grid;justify-items:center;gap:2px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav .on{color:var(--ac);background:var(--soft);font-weight:600}
+.b{max-width:86%;padding:11px 15px;border-radius:20px;margin-bottom:8px;white-space:pre-wrap}
+.b.a{background:var(--card);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.b.u{background:var(--ac);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:600 19px Georgia,serif;flex:none}
+.av.s{width:32px;height:32px;font-size:15px;background:var(--soft);color:var(--ac)}
+.chip{display:inline-block;background:var(--soft);color:var(--ac);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.rk{width:22px;text-align:center;font:500 16px Georgia,serif;color:var(--mu)}
+.fr{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+.fr input{width:auto}
+:root{--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.85);--gs:0 10px 36px -14px rgba(150,80,45,.28)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(62,58,54,.5);--gb:rgba(255,255,255,.1);--gs:0 10px 36px -14px rgba(0,0,0,.65)}}
+:root[data-theme="dark"]{--glass:rgba(62,58,54,.5);--gb:rgba(255,255,255,.1);--gs:0 10px 36px -14px rgba(0,0,0,.65)}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;background:radial-gradient(42% 34% at 12% 6%,rgba(217,119,87,.42),transparent 70%),radial-gradient(46% 38% at 98% 34%,rgba(212,162,127,.45),transparent 70%),radial-gradient(52% 40% at 15% 96%,rgba(120,140,93,.28),transparent 70%)}
+.card,.b.a,input,select,.seg,svg.map{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--gb);box-shadow:var(--gs)}
+.card{border-radius:26px}
+.hero{background:linear-gradient(135deg,#e5937a 0%,#d97757 50%,#bd5d3f 100%);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:0 22px 50px -18px rgba(204,106,73,.75),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:hidden;border-radius:30px}
+.hero::after{content:"";position:absolute;width:230px;height:230px;right:-70px;top:-90px;border-radius:50%;background:rgba(255,255,255,.22);filter:blur(34px);pointer-events:none}
+.hero .mu{color:rgba(255,255,255,.85)}.hero .bar{background:rgba(255,255,255,.3)}.hero .bar i{background:#fff}
+.btn,.go,.b.u,.av{background:linear-gradient(135deg,#e5937a,#d97757 55%,#c6613f);box-shadow:0 8px 22px -8px rgba(204,106,73,.85),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.g{background:var(--glass);color:var(--ac);border:1px solid var(--gb);box-shadow:none}
+.av.s{background:var(--soft);color:var(--ac);box-shadow:none}
+.go.stop{background:var(--tx);color:var(--bg);box-shadow:none}
+nav{background:var(--glass);border:1px solid var(--gb);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:var(--gs)}
+nav .on{background:rgba(217,119,87,.2)}
+.seg button.on{background:var(--card)}
+h1{font-size:34px}
+</style></head><body>
+<main id="v"></main>
+<nav id="nv"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={w:70,gk:2200,gs:8000,name:'',habits:[{id:1,n:'Drik 2 liter vand',done:{}},{id:2,n:'Gå en tur',done:{}},{id:3,n:'Sov 7+ timer',done:{}}],food:[],runs:[],chat:[]};
+try{const r=localStorage.getItem('daglig1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dd=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
+const runsOn=d=>S.runs.filter(r=>r.d===d);
+const steps=d=>Math.round(runsOn(d).reduce((a,r)=>a+r.km*(r.t==='løb'?1000:1300),0));
+const kmOn=d=>runsOn(d).reduce((a,r)=>a+r.km,0);
+const burn=d=>Math.round(runsOn(d).reduce((a,r)=>a+r.km*S.w*(r.t==='løb'?1:.7),0));
+const eat=d=>S.food.filter(f=>f.d===d).reduce((a,f)=>a+f.k,0);
+const nHab=d=>S.habits.filter(h=>h.done[d]).length;
+const bar=(p,c='')=>`<div class="bar ${c}"><i style="width:${Math.min(100,Math.max(0,p*100))}%"></i></div>`;
+const streak=h=>{let n=0,d=new Date();if(!h.done[day(d)])d.setDate(d.getDate()-1);while(h.done[day(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const last7=h=>{let o='';for(let i=6;i>=0;i--)o+=`<i class="${h.done[dd(-i)]?'on':''}"></i>`;return o};
+const IC={i:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',m:'<path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',r:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',f:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 1.9 4.5 5"/>',v:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/>'};
+const NAV=[['i','I dag'],['m','Mad'],['r','Rute'],['f','Venner'],['v','Claude']];
+$('#nv').innerHTML=NAV.map(n=>`<button data-a="go" data-p="${n[0]}"><svg viewBox="0 0 24 24">${IC[n[0]]}</svg>${n[1]}</button>`).join('');
+/* events */
+const ACT={};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&ACT[t.dataset.a])ACT[t.dataset.a](t.dataset.p,t)});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-c]');if(t&&ACT[t.dataset.c])ACT[t.dataset.c](t.value,t)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target.closest('[data-k]');if(t&&ACT[t.dataset.k])ACT[t.dataset.k](null,t)});
+/* state + net */
+let tab='i',busy=false,DB=null,UID=null,P={},CH=[],NET='wait',NC={m:'s',n:7,sel:{},t:''},st_=null;
+const code=()=>UID?UID.replace(/[^a-z0-9]/gi,'').slice(0,6).toUpperCase():'';
+function save(){try{localStorage.setItem('daglig1',JSON.stringify(S))}catch(e){}sync()}
+function sync(){
+  if(!DB||!UID)return;clearTimeout(st_);
+  st_=setTimeout(async()=>{
+    const d=day(),days={...((P[UID]||{}).days||{}),[d]:{s:steps(d),k:+kmOn(d).toFixed(2),h:nHab(d),c:burn(d)}},nd={};
+    Object.keys(days).sort().slice(-30).forEach(k=>nd[k]=days[k]);
+    try{await DB.doc('players/'+UID).set({name:S.name||'Ven',code:code(),friends:S.friends||[],days:nd})}catch(e){}
+  },700);
+}
+async function initNet(){
+  try{
+    const u=await window.claude.use('user');UID=u?await u.id():null;DB=await window.claude.use('db');
+    if(!DB||!UID){NET='off';rr();return}
+    NET='on';
+    DB.collection('players').onSnapshot(s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());if(!S.friends&&P[UID])S.friends=P[UID].friends||[];rr()},()=>{});
+    DB.collection('challenges').where('members','array-contains',UID).onSnapshot(s=>{CH=s.docs.map(x=>({id:x.id,...x.data()}));rr()},()=>{});
+    sync();
+  }catch(e){NET='off';rr()}
+}
+function rr(){const a=document.activeElement;if((tab==='f'||tab==='i')&&!(a&&a.matches&&a.matches('input,select')))R()}
+setTimeout(()=>{if(NET==='wait'){NET='off';rr()}},7000);
+const wk=(p,m,a,b)=>{let t=0;if(p&&p.days)for(const k in p.days)if(k>=a&&k<=b)t+=p.days[k][m]||0;return t};
+const ML={s:['skridt',v=>Math.round(v).toLocaleString('da-DK')],k:['km',v=>v.toFixed(1)],h:['vaner',v=>Math.round(v)]};
+const nm=id=>id===UID?(S.name||'Dig'):((P[id]||{}).name||'Ven');
+function stand(c){return c.members.map(id=>({id,v:wk(P[id],c.m,c.start,c.end)})).sort((a,b)=>b.v-a.v)}
+/* render */
+function R(){
+  $('#v').innerHTML={i:vI,m:vM,r:vR,f:vF,v:vV}[tab]();
+  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.p===tab));
+  if(tab==='r'){drawRoute();upd()}
+  if(tab==='v')scrollTo(0,document.body.scrollHeight);
+}
+ACT.go=t=>{tab=t;R();if(t!=='v')scrollTo(0,0)};
+/* I DAG */
+function vI(){
+  const d=day(),hs=S.habits,sp=steps(d)/S.gs,C=2*Math.PI*54;
+  const dt=new Date().toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'});
+  const ac=CH.filter(c=>c.end>=d)[0];let chl='';
+  if(ac){const s=stand(ac),r=s.findIndex(x=>x.id===UID)+1;chl=`<div class="card row" data-a="go" data-p="f"><div class="av s">🏆</div><div class="f1"><b>${esc(ac.title)}</b><div class="mu sm">Du er nr. ${r} af ${s.length}</div></div><span class="chip">${ML[ac.m][0]}</span></div>`}
+  return `<div class="row sp"><div><div class="mu">${esc(dt)}</div><h1>Hej${S.name?' '+esc(S.name):''}</h1></div><div class="av">${esc((S.name||'D')[0].toUpperCase())}</div></div>
+  <div class="hero"><div class="ringw"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="54" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="12"/><circle cx="66" cy="66" r="54" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,sp))}"/></svg><div class="ringc"><b>${steps(d).toLocaleString('da-DK')}</b><span class="mu sm">af ${S.gs.toLocaleString('da-DK')}</span></div></div>
+  <div class="f1"><div class="mini"><span class="mu sm">Indtaget</span><br><b>${eat(d)}</b> <span class="mu sm">kcal</span>${bar(eat(d)/S.gk)}</div><div class="mini" style="margin:0"><span class="mu sm">Forbrændt</span><br><b>${burn(d)}</b> <span class="mu sm">kcal</span>${bar(burn(d)/500,'g')}</div></div></div>
+  ${chl}
+  <h2>Vaner <span class="mu" style="font:14px system-ui">${nHab(d)}/${hs.length}</span></h2>
+  ${hs.map(h=>`<div class="card row"><button class="chk ${h.done[d]?'on':''}" data-a="tg" data-p="${h.id}">${h.done[d]?'✓':''}</button>
+   <div class="f1"><div>${esc(h.n)}</div><div class="row mu sm" style="gap:10px"><span>${streak(h)} dages stime</span><span class="dots">${last7(h)}</span></div></div>
+   <button class="x" data-a="dh" data-p="${h.id}">×</button></div>`).join('')}
+  <div class="row"><input id="hn" placeholder="Ny vane…" data-k="ah"><button class="btn" data-a="ah">Tilføj</button></div>
+  <h2>Indstillinger</h2>
+  <div class="card"><div class="row"><label class="mu f1">Vægt (kg)</label><input style="width:96px" type="number" value="${S.w}" data-c="sw"></div>
+  <div class="row" style="margin-top:8px"><label class="mu f1">Kaloriemål</label><input style="width:96px" type="number" value="${S.gk}" data-c="sk"></div>
+  <div class="row" style="margin-top:8px"><label class="mu f1">Skridtmål</label><input style="width:96px" type="number" value="${S.gs}" data-c="ss"></div></div>`;
+}
+ACT.tg=id=>{const h=S.habits.find(x=>x.id===+id),d=day();h.done[d]?delete h.done[d]:h.done[d]=1;save();R()};
+ACT.ah=()=>{const v=$('#hn').value.trim();if(!v)return;S.habits.push({id:Date.now(),n:v.slice(0,60),done:{}});save();R()};
+ACT.dh=id=>{S.habits=S.habits.filter(h=>h.id!==+id);save();R()};
+ACT.sw=v=>{S.w=+v||70;save()};ACT.sk=v=>{S.gk=+v||2200;save()};ACT.ss=v=>{S.gs=+v||8000;save()};
+/* MAD */
+function vM(){
+  const d=day(),L=S.food.filter(f=>f.d===d),i=eat(d),b=burn(d);
+  return `<h1>Mad</h1><div class="mu">Kalorier i dag</div>
+  <div class="card" style="margin-top:16px"><div class="grid st"><div><b>${i}</b><span>Indtaget</span></div><div><b>${b}</b><span>Forbrændt</span></div><div><b>${i-b}</b><span>Netto</span></div></div>${bar(i/S.gk)}
+  <div class="mu sm" style="margin-top:8px;text-align:center">${Math.max(0,S.gk-i)} kcal tilbage af ${S.gk}</div></div>
+  <div class="row"><input id="fn" placeholder="Hvad har du spist?" data-k="af"><input id="fk" type="number" placeholder="kcal" style="width:96px" data-k="af"></div>
+  <button class="btn w" style="margin-top:10px" data-a="af">Tilføj</button>
+  <h2>I dag</h2>
+  ${L.length?L.map(f=>`<div class="card row sp"><span>${esc(f.n)}</span><span class="row"><span class="mu">${f.k} kcal</span><button class="x" data-a="df" data-p="${f.id}">×</button></span></div>`).join(''):'<div class="mu">Intet logget endnu.</div>'}`;
+}
+ACT.af=()=>{const n=$('#fn').value.trim(),k=Math.round(+$('#fk').value);if(!n||!(k>0))return;S.food.push({id:Date.now(),d:day(),n:n.slice(0,60),k});save();R()};
+ACT.df=id=>{S.food=S.food.filter(f=>f.id!==+id);save();R()};
+/* RUTE */
+let T={on:false,type:'gå',pts:[],km:0,t0:0,id:null,tm:null,msg:''};
+const hav=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371000};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function vR(){
+  const hist=S.runs.slice(-6).reverse();
+  return `<h1>Rute</h1><div class="mu">Gå eller løb med GPS</div>
+  <div class="seg"><button class="${T.type==='gå'?'on':''}" data-a="stp" data-p="gå">Gå</button><button class="${T.type==='løb'?'on':''}" data-a="stp" data-p="løb">Løb</button></div>
+  <svg class="map" id="map" viewBox="0 0 300 200"></svg>
+  <div class="card" style="margin-top:12px"><div class="grid st" id="ls"></div></div>
+  <button class="go ${T.on?'stop':''}" data-a="${T.on?'stop':'start'}">${T.on?'Stop':'Start'}</button>
+  <div class="mu sm" id="msg" style="text-align:center;min-height:20px">${esc(T.msg)}</div>
+  <h2>Tilføj manuelt</h2>
+  <div class="row"><input id="mk" type="number" step="0.1" placeholder="km"><input id="mm" type="number" placeholder="minutter"><button class="btn g" data-a="am">Gem</button></div>
+  <h2>Seneste</h2>
+  ${hist.length?hist.map(r=>`<div class="card row sp"><span>${r.t==='løb'?'🏃':'🚶'} ${r.km.toFixed(2)} km</span><span class="mu sm">${esc(r.d.slice(5).split('-').reverse().join('/'))} · ${Math.round(r.min)} min</span></div>`).join(''):'<div class="mu">Ingen ture endnu.</div>'}`;
+}
+ACT.stp=t=>{if(T.on)return;T.type=t;R()};
+ACT.start=()=>{
+  if(!navigator.geolocation){T.msg='GPS er ikke tilgængelig her. Tilføj turen manuelt nedenfor.';R();return}
+  T={...T,on:true,pts:[],km:0,t0:Date.now(),msg:'Venter på GPS…'};
+  try{T.id=navigator.geolocation.watchPosition(p=>{
+    if(p.coords.accuracy>60)return;const pt=[p.coords.latitude,p.coords.longitude],l=T.pts[T.pts.length-1];
+    if(l){const m=hav(l,pt);if(m<4)return;T.km+=m/1000}
+    T.pts.push(pt);T.msg='';const e=$('#msg');if(e)e.textContent='';drawRoute();upd();
+  },()=>{T.msg='Ingen GPS-adgang her. Åbn siden i din browser og tillad lokation, eller tilføj turen manuelt.';const m=$('#msg');if(m)m.textContent=T.msg},{enableHighAccuracy:true,maximumAge:2000})}catch(e){T.msg='GPS blev blokeret. Tilføj turen manuelt nedenfor.'}
+  T.tm=setInterval(upd,1000);R();
+};
+ACT.stop=()=>{
+  try{navigator.geolocation.clearWatch(T.id)}catch(e){}clearInterval(T.tm);
+  const min=(Date.now()-T.t0)/60000;
+  if(T.km>0.02){const k=Math.max(1,Math.ceil(T.pts.length/150));S.runs.push({d:day(),t:T.type,km:T.km,min,pts:T.pts.filter((_,i)=>i%k===0)});save()}
+  T.on=false;T.msg=T.km>0.02?'Ruten er gemt.':'For kort til at gemme.';R();
+};
+ACT.am=()=>{const k=+$('#mk').value,m=+$('#mm').value||0;if(!(k>0))return;S.runs.push({d:day(),t:T.type,km:k,min:m,pts:[]});save();T.msg='Turen er tilføjet.';R()};
+function upd(){
+  const e=$('#ls');if(!e)return;
+  const s=T.on?(Date.now()-T.t0)/1000:0,km=T.on?T.km:0,t=T.type;
+  e.innerHTML=`<div><b>${km.toFixed(2)}</b><span>km</span></div><div><b>${fmt(s)}</b><span>tid</span></div><div><b>${km>0.05?fmt(s/km):'–'}</b><span>min/km</span></div><div style="margin-top:12px"><b>${Math.round(km*(t==='løb'?1000:1300))}</b><span>skridt</span></div><div style="margin-top:12px"><b>${Math.round(km*S.w*(t==='løb'?1:.7))}</b><span>kcal</span></div><div style="margin-top:12px"><b>${steps(day()).toLocaleString('da-DK')}</b><span>skridt i dag</span></div>`;
+}
+function drawRoute(){
+  const m=$('#map');if(!m)return;
+  let pts=T.pts;if(!T.on&&!pts.length){const r=[...S.runs].reverse().find(r=>r.pts&&r.pts.length>1);pts=r?r.pts:[]}
+  if(pts.length<2){m.innerHTML='<text x="150" y="104" text-anchor="middle" fill="currentColor" opacity=".45" font-size="13">Din rute tegnes her</text>';return}
+  const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),c=Math.cos(la[0]*Math.PI/180);
+  const x0=Math.min(...lo),y0=Math.min(...la),w=(Math.max(...lo)-x0)*c||1e-5,h=(Math.max(...la)-y0)||1e-5;
+  const sc=Math.min(260/w,160/h),ox=(300-w*sc)/2,oy=(200-h*sc)/2;
+  const Q=pts.map(p=>[ox+(p[1]-x0)*c*sc,oy+(h-(p[0]-y0))*sc]),a=Q[0],b=Q[Q.length-1];
+  m.innerHTML=`<polyline points="${Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#d4694a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a[0]}" cy="${a[1]}" r="5.5" fill="#6b9a6b"/><circle cx="${b[0]}" cy="${b[1]}" r="6" fill="#d4694a" stroke="#fff" stroke-width="2.5"/>`;
+}
+/* VENNER */
+function vF(){
+  if(NET!=='on')return `<h1>Venner</h1><div class="card" style="margin-top:16px">${NET==='wait'?'Forbinder…':'Venner og challenges findes kun i Claude-versionen af appen.'}</div>`;
+  const d=day(),fr=S.friends||[],ids=[UID,...fr.filter(x=>P[x])],a=dd(-6);
+  const bd=ids.map(id=>({id,v:wk(P[id],'s',a,d)})).sort((x,y)=>y.v-x.v),mx=Math.max(1,bd[0]?bd[0].v:1);
+  const chs=[...CH].sort((x,y)=>(y.end>=d)-(x.end>=d)||y.start.localeCompare(x.start));
+  return `<h1>Venner</h1><div class="mu">Udfordr hinanden</div>
+  <div class="card" style="margin-top:16px"><div class="mu sm">Dit navn</div><input value="${esc(S.name)}" placeholder="Hvad skal dine venner kalde dig?" data-c="snm" style="margin:6px 0 12px">
+  <div class="row sp"><div><div class="mu sm">Din vennekode</div><b style="font:500 24px Georgia,serif;letter-spacing:.1em">${esc(code())}</b></div><button class="btn g" data-a="cp">Kopiér</button></div></div>
+  <div class="row"><input id="fc" placeholder="Indtast vens kode" data-k="addf" style="text-transform:uppercase"><button class="btn" data-a="addf">Tilføj</button></div>
+  <div class="mu sm" id="fm" style="margin:6px 4px;min-height:18px"></div>
+  <h2>Ugens skridt</h2>
+  <div class="card">${bd.map((x,i)=>`<div style="margin:${i?14:0}px 0 0"><div class="row"><span class="rk">${i+1}</span><div class="av s">${esc(nm(x.id)[0].toUpperCase())}</div><span class="f1">${esc(nm(x.id))}${x.id===UID?' <span class="mu sm">(dig)</span>':''}</span><b>${Math.round(x.v).toLocaleString('da-DK')}</b></div>${bar(x.v/mx,i?'':'g')}</div>`).join('')}
+  ${fr.length?'':'<div class="mu sm" style="margin-top:12px">Tilføj en ven med vedkommendes kode for at se ranglisten.</div>'}</div>
+  ${fr.length?`<div class="mu sm" style="margin:-4px 4px 8px">Venner: ${fr.map(id=>`${esc(nm(id))} <a data-a="rmf" data-p="${esc(id)}" style="color:var(--ac);cursor:pointer">fjern</a>`).join(' · ')}</div>`:''}
+  <h2>Challenges</h2>
+  ${chs.map(c=>{const s=stand(c),mx=Math.max(1,s[0].v),left=Math.round((new Date(c.end)-new Date(d))/864e5),on=c.end>=d;const u=ML[c.m];return `<div class="card" style="${on?'':'opacity:.65'}"><div class="row sp"><b>${esc(c.title)}</b><span class="chip">${on?(left+1)+' dage tilbage':'Slut'}</span></div><div class="mu sm" style="margin:2px 0 10px">${u[0]} · ${esc(c.start.slice(5).split('-').reverse().join('/'))} til ${esc(c.end.slice(5).split('-').reverse().join('/'))}</div>
+  ${s.map((x,i)=>`<div style="margin-top:10px"><div class="row"><span class="rk">${i===0&&x.v>0?'👑':i+1}</span><span class="f1">${esc(nm(x.id))}${x.id===UID?' <span class="mu sm">(dig)</span>':''}</span><b>${u[1](x.v)}</b></div>${bar(x.v/mx,i?'':'g')}</div>`).join('')}
+  ${c.by===UID?`<div style="text-align:right;margin-top:10px"><a class="mu sm" data-a="delc" data-p="${esc(c.id)}" style="cursor:pointer">Slet challenge</a></div>`:''}</div>`}).join('')||'<div class="mu" style="margin-bottom:10px">Ingen challenges endnu.</div>'}
+  <div class="card"><b>Ny challenge</b>
+  <input id="nt" placeholder="Navn, fx Julefrokost-skridt" value="${esc(NC.t)}" data-c="nct" style="margin:10px 0 8px">
+  <div class="row"><select data-c="ncm"><option value="s" ${NC.m==='s'?'selected':''}>Flest skridt</option><option value="k" ${NC.m==='k'?'selected':''}>Flest km</option><option value="h" ${NC.m==='h'?'selected':''}>Flest vaner</option></select>
+  <select data-c="ncn">${[3,7,14,30].map(n=>`<option value="${n}" ${NC.n===n?'selected':''}>${n} dage</option>`).join('')}</select></div>
+  <div class="mu sm" style="margin:12px 0 2px">Inviter venner</div>
+  ${fr.filter(x=>P[x]).map(id=>`<label class="fr"><input type="checkbox" ${NC.sel[id]?'checked':''} data-c="ncs" data-id="${esc(id)}"> ${esc(nm(id))}</label>`).join('')||'<div class="mu sm">Tilføj først en ven.</div>'}
+  <button class="btn w" style="margin-top:10px" data-a="nc">Start challenge</button></div>`;
+}
+ACT.snm=v=>{S.name=v.trim().slice(0,20);save();R()};
+ACT.cp=()=>{try{navigator.clipboard.writeText(code())}catch(e){}};
+ACT.addf=()=>{
+  const c=$('#fc').value.trim().toUpperCase(),m=$('#fm'),id=Object.keys(P).find(k=>P[k].code===c);
+  if(!c)return;
+  if(!id){m.textContent='Koden blev ikke fundet. Din ven skal først åbne appen.';return}
+  if(id===UID){m.textContent='Det er din egen kode.';return}
+  S.friends=[...new Set([...(S.friends||[]),id])];save();R();
+};
+ACT.rmf=id=>{S.friends=(S.friends||[]).filter(x=>x!==id);save();R()};
+ACT.nct=v=>{NC.t=v.slice(0,40)};ACT.ncm=v=>{NC.m=v};ACT.ncn=v=>{NC.n=+v};
+ACT.ncs=(v,t)=>{NC.sel[t.dataset.id]=t.checked};
+ACT.nc=async()=>{
+  const title=($('#nt').value||'').trim()||'Ny challenge';NC.t=title;
+  const mem=[UID,...Object.keys(NC.sel).filter(k=>NC.sel[k]&&(S.friends||[]).includes(k))];
+  try{await DB.collection('challenges').add({title:title.slice(0,40),m:NC.m,start:day(),end:dd(NC.n-1),members:mem,by:UID});NC={m:'s',n:7,sel:{},t:''};R()}catch(e){const m=$('#fm');if(m)m.textContent='Kunne ikke oprette. Er du Bidragyder på appen?'}
+};
+ACT.delc=async id=>{try{await DB.doc('challenges/'+id).delete()}catch(e){}};
+/* CLAUDE */
+function vV(){
+  const m=S.chat.slice(-30);
+  return `<div class="row" style="margin-bottom:16px"><div class="av">C</div><div><h2 style="margin:0">Claude</h2><div class="mu">Din træningsven</div></div></div>
+  <div class="b a">Hej! Jeg er din træningsmakker. Fortæl mig, hvordan dagen går, eller spørg om vaner, mad, ture og dine challenges.</div>
+  ${m.map((x,i)=>`<div class="b ${x.r}" ${i===m.length-1?'id="lb"':''}>${esc(x.c||'…')}</div>`).join('')}
+  <div class="row" style="margin-top:12px"><input id="ci" placeholder="Skriv til Claude…" data-k="send"><button class="btn" data-a="send">Send</button></div>`;
+}
+ACT.send=async()=>{
+  const el=$('#ci'),t=el.value.trim();if(!t||busy)return;
+  S.chat.push({r:'u',c:t.slice(0,500)});const a={r:'a',c:''};S.chat.push(a);busy=true;R();
+  const d=day(),hs=S.habits.map(h=>h.n+(h.done[d]?' (klaret)':' (ikke klaret)')+', stime '+streak(h)).join('; ');
+  const rs=S.runs.slice(-3).map(r=>r.t+' '+r.km.toFixed(1)+' km').join(', ')||'ingen';
+  const cs=CH.filter(c=>c.end>=d).map(c=>c.title+': nr. '+(stand(c).findIndex(x=>x.id===UID)+1)+' af '+c.members.length).join('; ')||'ingen';
+  const hist=S.chat.slice(-9,-1).map(x=>(x.r==='u'?'Bruger: ':'Claude: ')+x.c).join('\n');
+  const p=`Du er Claude, en varm og ligefrem træningsven i en habit- og fitness-app. Svar på dansk, kort (højst 3-4 sætninger), konkret og opmuntrende uden at overdrive. Ingen lister, ingen emoji-overflod. Du er ikke læge. Brugerens data i dag: ${steps(d)} af ${S.gs} skridt, indtaget ${eat(d)} af ${S.gk} kcal, forbrændt ${burn(d)} kcal. Vaner: ${hs}. Seneste ture: ${rs}. Aktive challenges: ${cs}.\n\nSamtale indtil nu:\n${hist}\nBruger: ${t}\n\nSvar som Claude:`;
+  try{
+    const sm=await window.claude.use('sample');if(!sm)throw new Error('na');
+    await sm(p,{cache:false,onText:({text})=>{a.c=text;const b=$('#lb');if(b)b.textContent=text}});
+  }catch(e){a.c=a.c||'Claude-vennen findes kun i Claude-versionen af appen.'}
+  busy=false;save();R();
+};
+R();
+if(window.claude&&window.claude.use)initNet();else NET='off';
+</script></body></html>
